@@ -3,8 +3,6 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://docs.astral.sh/ruff/)
-[![Tests](https://github.com/nemotron-vietnam/nemotron-vietnam-ml/actions/workflows/test.yml/badge.svg)](https://github.com/nemotron-vietnam/nemotron-vietnam-ml/actions/workflows/test.yml)
-[![Docker](https://github.com/nemotron-vietnam/nemotron-vietnam-ml/actions/workflows/docker.yml/badge.svg)](https://github.com/nemotron-vietnam/nemotron-vietnam-ml/actions/workflows/docker.yml)
 
 > Five novel ML/DL research applications built on the
 > [`nvidia/Nemotron-Personas-Vietnam`](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam)
