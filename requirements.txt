@@ -28,7 +28,7 @@ sacrebleu==2.4.3
 # underthesea==6.8.4  # uncomment for full Vietnamese tokenization
 
 # Scheduling
-apscheduler==3.10.4
+apscheduler==3.11.2
 
 # Storage
 # sqlite3 is in stdlib
