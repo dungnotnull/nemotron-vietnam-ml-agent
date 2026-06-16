@@ -9,11 +9,11 @@ anthropic==0.40.0
 openai==1.57.4
 
 # HuggingFace
-transformers==4.47.1
-datasets==3.2.0
-sentence-transformers==3.3.1
-tokenizers==0.21.0
-huggingface-hub==0.27.0
+transformers==5.12.1
+datasets==5.0.0
+sentence-transformers==5.5.1
+tokenizers==0.23.1
+huggingface-hub==1.19.0
 
 # ML / inference
 torch>=2.2.0
@@ -34,7 +34,7 @@ apscheduler==3.10.4
 # sqlite3 is in stdlib
 
 # Evaluation
-evaluate==0.4.3
+evaluate==0.4.6
 
 # HTTP
 urllib3==2.2.3
