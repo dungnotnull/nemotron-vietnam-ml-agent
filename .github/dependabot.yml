@@ -1,0 +1,36 @@
+version: 2
+
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:30"
+      timezone: Asia/Ho_Chi_Minh
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "python"]
+    commit-message:
+      prefix: "chore(deps)"
+      include: scope
+    groups:
+      pytorch:
+        patterns: ["torch", "torchvision", "torchaudio"]
+      huggingface:
+        patterns: ["transformers", "datasets", "tokenizers", "huggingface-hub", "sentence-transformers", "evaluate"]
+      fastapi:
+        patterns: ["fastapi", "uvicorn", "pydantic", "starlette"]
+      dev:
+        patterns: ["ruff", "mypy", "pre-commit", "pytest", "pytest-*"]
+
+  - package-ecosystem: docker
+    directory: "/docker"
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "docker"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "github-actions"]

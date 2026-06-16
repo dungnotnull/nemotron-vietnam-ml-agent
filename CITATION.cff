@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "nemotron-vietnam-ml: Five Novel Vietnamese NLP Research Applications on the Nemotron-Personas-Vietnam Dataset"
+abstract: >-
+  Five novel ML/DL research applications built on the
+  nvidia/Nemotron-Personas-Vietnam dataset: persona-adaptive dialogue,
+  cultural bias auditing, Vietnamese style transfer, culturally-aware
+  sentiment analysis, and text authenticity evaluation.
+authors:
+  - family-names: "Nemotron Vietnam ML"
+    given-names: "Contributors"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - vietnamese-nlp
+  - cultural-bias
+  - style-transfer
+  - sentiment-analysis
+  - authenticity
+  - phobert
+  - vit5
+  - persona-modeling
+license: Apache-2.0
+repository-code: "https://github.com/nemotron-vietnam/nemotron-vietnam-ml"
+version: "1.0.0"
+date-released: "2025-06-16"
+preferred-citation:
+  type: software
+  authors:
+    - family-names: "Nemotron Vietnam ML"
+      given-names: "Contributors"
+  title: "nemotron-vietnam-ml"
+  year: 2025
+  url: "https://github.com/nemotron-vietnam/nemotron-vietnam-ml"

@@ -1,0 +1,77 @@
+version: "3.9"
+
+services:
+
+  # ── Nemotron Vietnam ML Agent ──────────────────────────────────────────────
+  nemotron-agent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: nemotron-vietnam-ml:latest
+    container_name: nemotron-agent
+    ports:
+      - "8006:8006"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HF_TOKEN=${HF_TOKEN}
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-claude-sonnet-4-6}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - PRIVACY_MODE=${PRIVACY_MODE:-false}
+      - MODELS_DIR=/app/models
+      - DATA_DIR=/app/data
+      - PORT=8006
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - nemotron_models:/app/models
+      - nemotron_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - nemotron_net
+
+  # ── GPU variant (optional) ─────────────────────────────────────────────────
+  nemotron-agent-gpu:
+    extends:
+      service: nemotron-agent
+    container_name: nemotron-agent-gpu
+    profiles: ["gpu"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # ── Ollama (local LLM) ─────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: nemotron-ollama
+    profiles: ["ollama", "gpu"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - nemotron_ollama_models:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - nemotron_net
+
+volumes:
+  nemotron_models:
+    driver: local
+  nemotron_data:
+    driver: local
+  nemotron_ollama_models:
+    driver: local
+
+networks:
+  nemotron_net:
+    driver: bridge

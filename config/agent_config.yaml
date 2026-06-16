@@ -1,0 +1,140 @@
+agent:
+  name: "nemotron-vietnam-ml"
+  version: "1.0.0"
+  cluster: "E"
+  description: "5 novel Vietnamese NLP applications powered by nvidia/Nemotron-Personas-Vietnam"
+
+server:
+  host: "0.0.0.0"
+  port: 8006
+  workers: 1
+  log_level: "info"
+
+dataset:
+  name: "nvidia/Nemotron-Personas-Vietnam"
+  max_records: 5000
+  cache_dir: "data/dataset_cache"
+  split_ratios: [0.8, 0.1, 0.1]
+  seed: 42
+
+# Sub-project 1: Persona-Adaptive Dialogue
+persona_dialogue:
+  phobert_model: "vinai/phobert-base"
+  faiss_index_dim: 768
+  top_k_personas: 3
+  min_similarity_threshold: 0.60
+  max_response_tokens: 200
+  pronoun_check_enabled: true
+
+# Sub-project 2: Cultural Bias Detector
+cultural_bias:
+  default_n_probes: 50
+  default_target_llm: "claude"
+  probe_batch_size: 10
+  dimensions_required: 4
+  classification_model: "claude-sonnet-4-6"
+  max_classification_tokens: 200
+
+# Sub-project 3: Style Transfer
+style_transfer:
+  primary_model: "VietAI/vit5-large"
+  fallback_model: "llm"
+  generation_beams: 4
+  max_new_tokens: 256
+  bert_score_threshold: 0.75
+  style_accuracy_threshold: 3.5
+  supported_styles:
+    - "north_formal"
+    - "north_informal"
+    - "central_formal"
+    - "central_informal"
+    - "south_formal"
+    - "south_informal"
+
+# Sub-project 4: Sentiment Analysis
+sentiment_analysis:
+  primary_model: "vinai/phobert-base"
+  fallback_model: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+  dimensions:
+    - "valence"
+    - "arousal"
+    - "face_saving"
+    - "collectivist"
+    - "indirect"
+    - "explicit"
+  confidence_threshold: 0.60
+  min_explained_dimensions: 2
+
+# Sub-project 5: Authenticity Evaluator
+authenticity_evaluator:
+  discriminator_model: "vinai/phobert-base"
+  fallback_discriminator: "tfidf-logistic"
+  training_epochs: 3
+  score_threshold: 0.60
+  auc_threshold: 0.75
+  min_markers_cited: 3
+
+llm:
+  provider_priority: ["claude", "openai", "ollama"]
+  claude:
+    model: "claude-sonnet-4-6"
+    max_tokens_default: 512
+    timeout_seconds: 60
+  openai:
+    model: "gpt-4o-mini"
+    max_tokens_default: 512
+    timeout_seconds: 60
+  ollama:
+    model: "llama3"
+    base_url: "http://localhost:11434"
+    timeout_seconds: 120
+  cost_gate_per_experiment_usd: 0.50
+
+hf_models:
+  phobert:
+    model_id: "vinai/phobert-base"
+    task: "Vietnamese text encoding + classification"
+  vit5:
+    model_id: "VietAI/vit5-large"
+    task: "Vietnamese seq2seq generation (style transfer)"
+  multilingual_mpnet:
+    model_id: "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+    task: "Cross-lingual semantic similarity (BERTScore)"
+  minilm:
+    model_id: "sentence-transformers/all-MiniLM-L6-v2"
+    task: "Fast lightweight embeddings for clustering"
+  bge_large:
+    model_id: "BAAI/bge-large-en-v1.5"
+    task: "English-path document embeddings"
+  bge_reranker:
+    model_id: "BAAI/bge-reranker-large"
+    task: "Cross-encoder reranking"
+  sentiment_fallback:
+    model_id: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+    task: "Sentiment fallback classifier"
+  idle_unload_seconds: 600
+  cache_dir: "models"
+
+knowledge_updater:
+  schedule: "weekly"
+  cron: "sun 02:00"
+  arxiv_categories: ["cs.CL", "cs.LG"]
+  max_results_per_query: 15
+  top_n_papers: 25
+  recency_weight: 0.6
+  relevance_weight: 0.4
+  recency_window_days: 90
+
+memory:
+  db_path: "data/nemotron_agent.db"
+  journal_mode: "WAL"
+
+quality_gates:
+  dataset_min_records: 1000
+  dialogue_min_similarity: 0.60
+  bias_audit_min_probes: 50
+  bias_audit_min_dimensions: 4
+  style_bert_score_threshold: 0.75
+  style_accuracy_threshold: 3.5
+  sentiment_confidence_threshold: 0.60
+  authenticity_auc_threshold: 0.75

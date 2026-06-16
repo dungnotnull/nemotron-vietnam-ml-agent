@@ -1,0 +1,3 @@
+Dựa vào dataset HuggingFace sau: https://huggingface.co/datasets/nvidia/Nemotron-Personas-Vietnam
+
+Tự tìm 5 đề tài ứng dụng ML hay DL thú vị mà chưa ai thực hiện hoặc ít thực hiện hiện nay trong thời đại AI agent để thực hiện dự án.

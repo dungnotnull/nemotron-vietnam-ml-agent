@@ -1,0 +1,90 @@
+site_name: nemotron-vietnam-ml
+site_description: >-
+  Five novel Vietnamese NLP research applications built on the
+  nvidia/Nemotron-Personas-Vietnam dataset.
+site_url: https://github.com/nemotron-vietnam/nemotron-vietnam-ml
+repo_url: https://github.com/nemotron-vietnam/nemotron-vietnam-ml
+repo_name: nemotron-vietnam/nemotron-vietnam-ml
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  language: en
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Configuration: configuration.md
+      - Architecture: architecture.md
+  - Sub-projects:
+      - Persona dialogue: sub-projects/dialogue.md
+      - Cultural bias detector: sub-projects/bias.md
+      - Style transfer: sub-projects/style.md
+      - Sentiment analyzer: sub-projects/sentiment.md
+      - Authenticity evaluator: sub-projects/authenticity.md
+  - Operating:
+      - REST API: api.md
+      - Docker deployment: deployment.md
+      - Privacy & cost controls: privacy-and-cost.md
+      - Knowledge-base self-update: knowledge-base.md
+  - Contributing:
+      - Development workflow: development.md
+      - Testing strategy: testing.md
+      - Release process: release.md
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false
+            show_root_heading: true
+            separate_signature: true
+            show_signature_annotations: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/nemotron-vietnam/nemotron-vietnam-ml

@@ -1,0 +1,48 @@
+# Core
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+click==8.1.7
+pydantic==2.10.3
+
+# LLM providers
+anthropic==0.40.0
+openai==1.57.4
+
+# HuggingFace
+transformers==4.47.1
+datasets==3.2.0
+sentence-transformers==3.3.1
+tokenizers==0.21.0
+huggingface-hub==0.27.0
+
+# ML / inference
+torch>=2.2.0
+numpy>=1.26.0
+scikit-learn==1.6.0
+faiss-cpu==1.9.0.post1
+
+# NLP utilities
+sacrebleu==2.4.3
+
+# Vietnamese NLP (optional, lighter than full underthesea)
+# underthesea==6.8.4  # uncomment for full Vietnamese tokenization
+
+# Scheduling
+apscheduler==3.10.4
+
+# Storage
+# sqlite3 is in stdlib
+
+# Evaluation
+evaluate==0.4.3
+
+# HTTP
+urllib3==2.2.3
+
+# Config
+pyyaml==6.0.2
+python-dotenv==1.0.1
+
+# Dev / testing
+pytest==8.3.4
+pytest-asyncio==0.24.0

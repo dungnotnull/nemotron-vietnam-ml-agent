@@ -1,0 +1,22 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include SECURITY.md
+include pyproject.toml
+include requirements.txt
+
+recursive-include agent *.py
+recursive-include tools *.py
+recursive-include config *.yaml *.example
+recursive-include docker Dockerfile docker-compose.yml
+recursive-include tests *.py *.md
+
+recursive-exclude * __pycache__
+recursive-exclude * *.py[cod]
+recursive-exclude * .venv
+recursive-exclude * .pytest_cache
+recursive-exclude * .ruff_cache
+recursive-exclude * .mypy_cache

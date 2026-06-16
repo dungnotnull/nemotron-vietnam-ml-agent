@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest a new feature or improvement.
+title: "[feat]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is currently hard or impossible to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would success look like? Sketch the API / CLI / output if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you considered and why they fell short.
+
+  - type: dropdown
+    id: subproject
+    attributes:
+      label: Which sub-project does this touch?
+      options:
+        - Cross-cutting / orchestrator
+        - Dataset profiler
+        - Persona dialogue (SP1)
+        - Cultural bias detector (SP2)
+        - Style transfer (SP3)
+        - Sentiment analyzer (SP4)
+        - Authenticity evaluator (SP5)
+        - LLM client
+        - HuggingFace model manager
+        - Knowledge updater
+        - REST API
+        - CLI
+        - Documentation
+        - Other
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Willingness to contribute
+      options:
+        - label: I am willing to submit a PR for this feature
+          required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true
